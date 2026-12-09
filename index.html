@@ -199,29 +199,33 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
  .about .ul{margin-top:.8rem}
 }
 
-/* REVIEWS */
-.reviews{background:var(--sand)}
-.reviews .wrap{height:76rem;text-align:center;cursor:pointer}
-.rv-label{position:absolute;left:0;right:0;top:17.7rem}
-.rv-mark{position:absolute;left:0;right:0;top:20rem;font-size:15rem;font-style:italic;color:var(--purple);line-height:1.3}
-.rv-q{position:absolute;left:0;right:0;top:32.5rem;font-size:5.6rem;line-height:1.08;letter-spacing:-.01em}
-.rv-q .ln{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
-.rv-q .ln>span{display:inline-block}
-.rv-a{position:absolute;left:0;right:0;top:47.7rem;font-size:1.4rem;color:var(--mute);white-space:pre}
-.rv-q.slot{visibility:hidden}
-.segs{position:absolute;left:50%;top:65rem;transform:translateX(-50%);display:flex;gap:1rem}
-.segs button{width:6.4rem;height:2.2rem;position:relative}
-.segs button::before,.segs b{content:'';position:absolute;left:0;right:0;top:1rem;height:2px;background:var(--ink)}
-.segs button::before{opacity:.18}
-.segs b{transform-origin:left;transform:scaleX(0)}
+/* REVIEWS — stack of cards */
+.reviews{background:var(--sand);overflow:hidden}
+.reviews .wrap{height:72rem}
+.rv-label{position:absolute;left:0;right:0;top:8rem;text-align:center}
+.deck{position:absolute;left:50%;top:15rem;width:76rem;height:38rem;margin-left:-38rem;touch-action:pan-y}
+.rcard{position:absolute;inset:0;background:#FFFDF9;border-radius:6px;box-shadow:0 1.8rem 4rem rgba(33,21,31,.12);padding:5.2rem 5.6rem;cursor:grab;user-select:none;-webkit-user-select:none;will-change:transform}
+.rcard.front{cursor:grab}.rcard.drag{cursor:grabbing}
+.rc-thumb{position:absolute;right:4rem;top:4rem;width:9.6rem;height:12rem;border-radius:4px;overflow:hidden}
+.rc-thumb img{width:100%;height:100%;object-fit:contain;object-position:bottom;pointer-events:none}
+.rc-mark{font-family:'Instrument Serif',serif;font-size:12rem;line-height:.7;color:var(--purple);opacity:.3;height:5rem}
+.rc-q{font-family:'Instrument Serif',serif;font-size:4.2rem;line-height:1.1;letter-spacing:-.005em;margin-top:2.6rem;max-width:calc(100% - 13rem)}
+.rc-q em{font-style:italic;color:var(--purple)}
+.rc-a{position:absolute;left:5.6rem;bottom:6rem;font-size:1.4rem;font-weight:500}
+.rc-s{position:absolute;left:5.6rem;bottom:3.6rem;font-size:1.2rem;color:var(--mute)}
+.rv-hint{position:absolute;left:0;right:0;top:62rem;text-align:center;font-size:1.2rem;font-weight:500;letter-spacing:.08em;color:var(--mute)}
 @media (max-width:899px){
- .reviews .wrap{height:45.6rem;text-align:left}
- .rv-label{left:2rem;top:7.2rem}
- .rv-mark{left:1.6rem;top:9.6rem;font-size:11rem;line-height:1}
- .rv-q{left:2rem;right:2rem;top:16.4rem;font-size:3.4rem;line-height:1.12;letter-spacing:-.005em}
- .rv-a{left:2rem;top:auto;bottom:10rem}
- .segs{left:2rem;right:2rem;transform:none;top:auto;bottom:6.1rem;gap:.8rem}
- .segs button{flex:1;width:auto}
+ .reviews .wrap{height:58rem}
+ .rv-label{top:6rem}
+ .deck{left:2.4rem;right:2.4rem;width:auto;margin-left:0;top:11rem;height:36rem}
+ .rcard{padding:3.2rem 2.8rem}
+ .rc-thumb{right:2.4rem;top:2.4rem;width:7.2rem;height:9rem}
+ .rc-mark{font-size:9rem;height:3.6rem}
+ .rc-q{font-size:3rem;margin-top:3.2rem;max-width:none}
+ .rc-q:first-line{}
+ .rc-a{left:2.8rem;bottom:5rem;font-size:1.3rem}
+ .rc-s{left:2.8rem;bottom:3rem;font-size:1.1rem}
+ .rv-hint{top:51rem}
 }
 
 /* FAQ */
@@ -397,10 +401,8 @@ html{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{displa
 <section class="reviews" id="reviews" aria-label="Customer reviews (sample content)">
  <div class="wrap" id="rv">
   <p class="eyebrow rv-label">In their words</p>
-  <p class="rv-mark serif">“</p>
-  <p class="rv-q serif" id="rvq"></p>
-  <p class="rv-a" id="rva"></p>
-  <div class="segs" id="segs"></div>
+  <div class="deck" id="deck" role="group" aria-roledescription="carousel" aria-label="Sample reviews"></div>
+  <p class="rv-hint"><span id="rvn">01 / 04</span>&nbsp;&nbsp;·&nbsp;&nbsp;drag or wait&nbsp;&nbsp;→</p>
  </div>
 </section>
 
@@ -456,10 +458,10 @@ const STYLES=[
  {key:'french-curl',name:'French curl knotless',big:'French curl',bg:'#EDD3A6',tone:'#E2C38F',mtone:'#CDAF7F',ink:'#21151F',mute:'#6B5A48',facts:['100% human hair · full lace','French curl braiding hair'],colour:'Colour: brown to blonde highlight',price:'₦265,000',fs:9.1,ar:518/856},
  {key:'faux-locs',name:'Faux locs',big:'Faux locs',bg:'#1C1418',tone:'#2A1F25',mtone:'#3D3237',ink:'#F6EFE8',mute:'#BDAEB6',facts:['100% human hair · full lace','Glueless · kinky faux locs'],colour:'',price:'₦325,000',fs:9.2,ar:512/829}];
 const REVIEWS=[
- {q:["I wore it out the same day and nobody","could tell it wasn't installed."],m:["I wore it out the same day","and nobody could tell","it wasn't installed."],s:'Bohemian deep wave'},
- {q:["The hairline looks like mine.","That's all I wanted."],m:["The hairline looks","like mine. That's all","I wanted."],s:'Bone straight knotless'},
- {q:["No glue, no headache.","On in the morning, off at night."],m:["No glue, no headache.","On in the morning,","off at night."],s:'French curl knotless'},
- {q:["People keep asking","who did my locs."],m:["People keep asking","who did my locs."],s:'Faux locs'}];
+ {q:"I wore it out the same day and <em>nobody could tell it wasn’t installed.</em>",s:'Bohemian deep wave',img:'wig-bohemian',bg:'#E8D2AC'},
+ {q:"The hairline <em>looks like mine.</em> That’s all I wanted.",s:'Bone straight knotless',img:'wig-bone-straight',bg:'#3B2620'},
+ {q:"<em>No glue, no headache.</em> On in the morning, off at night.",s:'French curl knotless',img:'wig-french-curl',bg:'#EDD3A6'},
+ {q:"People keep asking <em>who did my locs.</em>",s:'Faux locs',img:'wig-faux-locs',bg:'#1C1418'}];
 const FAQ=[['Is it real human hair?','Yes. Every wig is 100% human hair on a full lace base.'],['Do I need glue to wear it?','No. Every wig is glueless, so it goes on and comes off without adhesive.'],['What are pre-bleached knots?','The tiny knots where the hair meets the lace are lightened, so the parting looks like scalp, not dark dots.'],['Which colours are available?','Each style comes in the colour shown on its page, for example French curl in brown to blonde highlight.'],['How do I order?','Pick your style, add it to your bag and check out. Questions first? Send us a message.']];
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const isMob=()=>matchMedia('(max-width:899px)').matches;
@@ -522,22 +524,27 @@ function goTo(target){const y=typeof target==='number'?target:target.getBounding
 let lbST=null;
 function jumpTo(i){if(!lbST)return;const y=lbST.start+(lbST.end-lbST.start)*i/3;if(lenis)lenis.scrollTo(y,{duration:1.2});else scrollTo({top:y,behavior:'smooth'})}
 
-/* ---------- reviews ---------- */
-const rvq=$('#rvq'),rva=$('#rva'),segs=$('#segs');let rvI=0,rvT=0,rvVisible=false,rvLast=0;const RV_MS=3500;
-segs.innerHTML=REVIEWS.map((_,i)=>`<button aria-label="Review ${i+1}" data-rv="${i}"><b></b></button>`).join('');
-const fills=$$('#segs b');
-function setReview(i,animate=true){
- rvI=i;rvT=0;const r=REVIEWS[i];const lines=isMob()?r.m:r.q;
- rvq.innerHTML=lines.map(l=>`<span class="ln"><span>${l}</span></span>`).join('');
- rva.textContent='Customer name  ·  '+r.s;
- fills.forEach((f,j)=>f.style.transform=`scaleX(${j<i?1:0})`);
- if(animate&&!reduce){gsap.fromTo($$('.ln>span',rvq),{yPercent:105},{yPercent:0,duration:.8,ease:'power3.out',stagger:.09});gsap.fromTo(rva,{opacity:0},{opacity:1,duration:.6,delay:.35})}
-}
-setReview(0,false);
-$('#rv').addEventListener('click',e=>{const b=e.target.closest('[data-rv]');setReview(b?+b.dataset.rv:(rvI+1)%4)});
-new IntersectionObserver(es=>{rvVisible=es[0].isIntersecting;if(rvVisible&&!rvStarted){rvStarted=true;setReview(0)}},{threshold:.35}).observe($('#reviews'));
-let rvStarted=false;
-gsap.ticker.add((t,dt)=>{if(!rvVisible||reduce||document.hidden)return;rvT+=dt;fills[rvI].style.transform=`scaleX(${Math.min(rvT/RV_MS,1)})`;if(rvT>=RV_MS)setReview((rvI+1)%4)});
+/* ---------- reviews: stack of cards ---------- */
+const deck=$('#deck'),rvn=$('#rvn');
+deck.innerHTML=REVIEWS.map((r,i)=>`<article class="rcard" aria-label="Review ${i+1} of 4"><div class="rc-thumb" style="background:${r.bg}"><img src="img/${r.img}.webp" alt="" loading="lazy"></div><div class="rc-mark">“</div><p class="rc-q">${r.q}</p><p class="rc-a">Customer name&nbsp;&nbsp;·&nbsp;&nbsp;${r.s}</p><p class="rc-s">Sample review · placeholder</p></article>`).join('');
+const rcards=$$(".rcard",deck);let order=[0,1,2,3],busy=false,rvT=0,rvVisible=false,hold=false;const RV_MS=4200;
+const SLOT=[{x:0,y:0,rotation:-1.2,scale:1},{x:22,y:10,rotation:2.6,scale:.985},{x:-30,y:22,rotation:-4.6,scale:.97},{x:38,y:32,rotation:6.4,scale:.955}];
+function lay(animate){order.forEach((c,d)=>{const el=rcards[c];el.style.zIndex=10-d;el.classList.toggle('front',d===0);const k=isMob()?.4:1,v={...SLOT[d],x:SLOT[d].x*k,rotation:SLOT[d].rotation*(isMob()?.6:1),opacity:1,boxShadow:d?'0 0.8rem 2rem rgba(33,21,31,.08)':'0 1.8rem 4rem rgba(33,21,31,.14)'};animate&&!reduce?gsap.to(el,{...v,duration:.7,ease:'power3.out'}):gsap.set(el,v)});rvn.textContent='0'+(order[0]+1)+' / 04'}
+lay(false);
+function next(dir=1,vx=0){if(busy)return;busy=true;rvT=0;const top=rcards[order[0]];
+ const done=()=>{order.push(order.shift());gsap.set(top,{zIndex:1});lay(true);gsap.fromTo(top,{opacity:0},{opacity:1,duration:.5,delay:.15});busy=false};
+ if(reduce){done();return}
+ gsap.to(top,{x:dir*(deck.offsetWidth*.9+Math.abs(vx)*.2),y:-40,rotation:dir*16,opacity:0,duration:.55,ease:'power2.in',onComplete:done});}
+// drag the top card
+let sx=0,dx=0,dragging=false,lastX=0,lastT=0,vx=0;
+deck.addEventListener('pointerdown',e=>{const el=e.target.closest('.rcard');if(!el||!el.classList.contains('front')||busy)return;dragging=true;hold=true;sx=e.clientX;dx=0;lastX=e.clientX;lastT=performance.now();el.classList.add('drag');el.setPointerCapture(e.pointerId)});
+deck.addEventListener('pointermove',e=>{if(!dragging)return;dx=e.clientX-sx;const t=performance.now();vx=(e.clientX-lastX)/Math.max(1,t-lastT)*1000;lastX=e.clientX;lastT=t;gsap.set(rcards[order[0]],{x:dx,rotation:SLOT[0].rotation+dx*.04})});
+const up=e=>{if(!dragging)return;dragging=false;hold=false;const el=rcards[order[0]];el.classList.remove('drag');
+ if(Math.abs(dx)>110||Math.abs(vx)>700)next(Math.sign(dx||vx),vx);else if(Math.abs(dx)<6)next(1);else gsap.to(el,{...SLOT[0],duration:.5,ease:'back.out(1.6)'})};
+deck.addEventListener('pointerup',up);deck.addEventListener('pointercancel',up);
+deck.addEventListener('mouseenter',()=>hold=true);deck.addEventListener('mouseleave',()=>{if(!dragging)hold=false});
+new IntersectionObserver(es=>{rvVisible=es[0].isIntersecting},{threshold:.35}).observe($('#reviews'));
+gsap.ticker.add((t,dt)=>{if(!rvVisible||hold||reduce||document.hidden||busy)return;rvT+=dt;if(rvT>=RV_MS)next(1)});
 
 /* ---------- mobile lookbook: dots + parallax ---------- */
 const cards=$$('.card');let lbmTick=false;
