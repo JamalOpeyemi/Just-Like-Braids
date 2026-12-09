@@ -31,7 +31,7 @@
 
 /* 1rem = 10 design px. Desktop design: 1440 x 900. Mobile design: 390 wide. */
 :root{--cream:#FBF7F2;--sand:#F3ECE4;--ink:#21151F;--mute:#6F6470;--line:#E3D9CF;--purple:#6A1F8C;--plum:#1F0B2B;--nav:7.7rem}
-html{font-size:min(calc(100vw / 144),calc(100vh / 90));-webkit-text-size-adjust:100%}
+html{font-size:min(calc(100vw / 144),calc(100vh / 72));-webkit-text-size-adjust:100%}
 @media (max-width:899px){html{font-size:min(calc(100vw / 39),11.6px)}:root{--nav:5.6rem}}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--cream);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:1.6rem;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -320,6 +320,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .anim .step .num,.anim .step h3,.anim .step p{opacity:0}
 .anim .about-txt>*{opacity:0}
 .anim .cell{--s:0}
+html{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0}
 </style>
 </head>
 <body>
