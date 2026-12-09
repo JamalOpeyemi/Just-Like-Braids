@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Just Like Braids — concept redesign by Elijah Opeyemi</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A concept redesign of the Just Like Braids store by Elijah Opeyemi. Not an official Just Like Braids page.">
+<meta name="claude:search" content="A concept redesign of a braided-wig store homepage, with a scroll-driven lookbook of four wig styles, a how-it-works strip, an about section, sample reviews, FAQ and newsletter footer. Cream, sand and plum tones with a purple accent and serif headlines. An e-commerce landing page and design portfolio piece.">
+<meta name="description" content="Concept redesign of the Just Like Braids homepage by Elijah Opeyemi. Not an official Just Like Braids page.">
+<link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero.webp" as="image">
+<style>
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+/* 1rem = 10 design px. Desktop design: 1440 x 900. Mobile design: 390 wide. */
+:root{--cream:#FBF7F2;--sand:#F3ECE4;--ink:#21151F;--mute:#6F6470;--line:#E3D9CF;--purple:#6A1F8C;--plum:#1F0B2B;--nav:7.7rem}
+html{font-size:min(calc(100vw / 144),calc(100vh / 90));-webkit-text-size-adjust:100%}
+@media (max-width:899px){html{font-size:min(calc(100vw / 39),11.6px)}:root{--nav:5.6rem}}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:1.6rem;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
+.wrap{width:144rem;margin:0 auto;position:relative}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:4.5rem;padding:0 2.6rem;border-radius:2px;font-size:1.2rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;background:var(--purple);color:#fff;transition:background .2s}
+.btn:hover{background:#5A1878}
+.btn.outline{background:none;color:var(--purple);box-shadow:inset 0 0 0 1px var(--purple)}
+.btn.outline:hover{background:rgba(106,31,140,.06)}
+.ul{text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px;font-weight:500;font-size:1.4rem}
+.dsk{display:block}.mob{display:none}
+@media (max-width:899px){.dsk{display:none!important}.mob{display:block}.wrap{width:100%}}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto 0;height:var(--nav);z-index:50;background:rgba(251,247,242,.86);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border-bottom:1px solid var(--line)}
+.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 12rem}
+.logo{font-size:2.6rem;line-height:1}
+.nav-links{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:4rem;font-size:1.4rem;font-weight:500}
+.nav-links a{position:relative;padding:.6rem 0}
+.nav-links a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav-links a:hover::after{transform:scaleX(1)}
+.icons{display:flex;align-items:center;gap:.4rem;margin-right:-1rem}
+.ib{width:4rem;height:4rem;display:grid;place-items:center;position:relative}
+.ib svg{width:2rem;height:2rem}
+.count{position:absolute;left:2.9rem;top:.9rem;min-width:1.8rem;height:1.8rem;padding:0 .5rem;border-radius:1rem;background:var(--ink);color:var(--cream);font-size:1.1rem;font-weight:600;display:grid;place-items:center;line-height:1}
+.bag-ib{width:6rem;justify-content:start;padding-left:1rem;display:flex}
+.menu-ib{display:none}
+@media (max-width:899px){
+ .nav .wrap{padding:0 1.4rem 0 2rem}.logo{font-size:2.2rem}.nav-links,.ib.search,.ib.account{display:none}
+ .menu-ib{display:grid}.menu-ib span{display:block;width:2rem;height:1.5px;background:var(--ink);margin:.35rem 0}
+ .icons{margin-right:0;gap:0}
+}
+
+/* HERO */
+.hero{background:var(--sand);padding-top:var(--nav);overflow:hidden}
+.hero .wrap{height:84rem}
+.hero-copy{position:absolute;left:12rem;top:50%;transform:translateY(-50%);width:52rem}
+.hero h1{font-size:10.4rem;line-height:.98;letter-spacing:-.015em}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.hero h1 .ln>span{display:block}
+.hero .sub{font-size:1.9rem;line-height:1.5;color:#4E4350;margin-top:2.8rem;max-width:44rem}
+.hero .btn{margin-top:2.8rem}
+.hero-img{position:absolute;left:79.7rem;top:2.8rem;width:51.3rem;height:81.2rem}
+.hero-img img{width:100%;height:100%;object-fit:contain;object-position:bottom}
+.arm-fade{position:absolute;left:-.2rem;bottom:0;width:7rem;height:36.5rem;background:linear-gradient(90deg,var(--sand),rgba(243,236,228,0))}
+.credit{font-size:1rem;color:#8A7F88;line-height:1.2}
+.hero .credit{position:absolute;left:12rem;bottom:2.4rem}
+@media (max-width:899px){
+ .hero .wrap{height:78.8rem}
+ .hero-copy{left:2rem;right:2rem;width:auto;top:4rem;transform:none}
+ .hero h1{font-size:6rem;line-height:.92;letter-spacing:-.01em}
+ .hero .sub{font-size:1.6rem;margin-top:2rem}
+ .hero .btn{display:flex;width:100%;height:5.2rem;margin-top:2.8rem}
+ .hero-img{left:1.5rem;top:31.6rem;width:36rem;height:57rem}
+ .arm-fade{width:5.6rem;height:24rem;bottom:auto;top:23.2rem}
+ .hero .credit{left:auto;right:.2rem;bottom:1.2rem;writing-mode:vertical-rl;transform:rotate(180deg)}
+}
+
+/* LOOKBOOK — desktop (pinned) */
+.lb{position:relative}
+.lb-stage{position:relative;height:100vh;overflow:hidden;background:#E8D2AC}
+.lb-layer{position:absolute;inset:0}
+.lb-bg{position:absolute;inset:0}
+.lb-in{position:absolute;left:50%;top:var(--nav);bottom:0;width:144rem;margin-left:-72rem}
+.lb-title{position:absolute;left:12rem;top:5rem;font-size:3rem;line-height:1.3}
+.lb-shop{position:absolute;right:12rem;top:6rem}
+.lb-box{position:absolute;left:0;right:0;bottom:11rem;height:min(64rem,calc(100vh - var(--nav) - 21rem))}
+.lb-big{position:absolute;left:0;right:0;top:9%;text-align:center;font-size:23rem;line-height:1.1;white-space:nowrap}
+.lb-wig{position:absolute;left:50%;top:0;height:100%;width:52rem;margin-left:-26rem}
+.lb-wig img{width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.lb-fade{position:absolute;left:-9rem;right:-9rem;bottom:0;height:28%}
+.lb-count{position:absolute;left:12rem;top:50%;font-size:5.6rem;font-style:italic;line-height:1.3}
+.lb-info{position:absolute;left:103rem;top:50%;width:29rem;margin-top:.6rem}
+.lb-name{font-size:4rem;line-height:1}
+.lb-facts{font-size:1.4rem;line-height:1.57;margin-top:1.4rem}
+.lb-price{font-size:2.2rem;margin-top:1.6rem}
+.lb-info .btn{margin-top:2.2rem}
+.lb-nav{position:absolute;left:12rem;right:12rem;bottom:3.6rem;border-top:1px solid;padding-top:1.8rem;display:flex;gap:4rem;font-size:1.5rem}
+.lb-nav button{position:relative;padding-bottom:.6rem}
+.lb-nav button.on{font-weight:500}
+.lb-nav button.on::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:currentColor}
+/* LOOKBOOK — mobile (swipe) */
+.lbm{display:none}
+@media (max-width:899px){
+ .lb .dsk{display:none}
+ .lbm{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+ .lbm::-webkit-scrollbar{display:none}
+ .card{flex:0 0 100%;height:86rem;position:relative;scroll-snap-align:start;overflow:hidden}
+ .card .t{position:absolute;left:2rem;top:4rem;font-size:3rem;line-height:1.05}
+ .card .sa{position:absolute;right:2rem;top:5rem}
+ .card .big{position:absolute;left:0;right:0;text-align:center;line-height:1;white-space:nowrap;bottom:65.5rem}
+ .card .wig{position:absolute;left:50%;top:16.5rem;height:38rem}
+ .card .wig img{height:100%;width:auto}
+ .card .fd{position:absolute;left:0;right:0;top:45rem;height:9.5rem}
+ .card .info{position:absolute;left:2rem;right:2rem;bottom:7.2rem;display:flex;flex-direction:column;gap:.6rem}
+ .card .cn{font-size:2rem;font-style:italic;line-height:1.3}
+ .card .nm{font-size:3.4rem;line-height:1}
+ .card .fx{font-size:1.4rem;line-height:1.5}
+ .card .pr{font-size:2rem;padding:.4rem 0 1rem}
+ .card .btn{width:100%;height:5.2rem}
+ .card .dots{position:absolute;left:2rem;bottom:3.4rem;display:flex;gap:.6rem}
+ .card .dots i{display:block;width:2.8rem;height:2px;background:currentColor;opacity:.25}
+ .card .dots i.on{opacity:1}
+ .card .hint{position:absolute;right:2rem;bottom:2.8rem;font-size:1.2rem}
+}
+
+/* HOW */
+.how{background:var(--sand)}
+.how .wrap{padding:12rem 12rem 12rem}
+.h2{font-size:5.8rem;line-height:1.02;letter-spacing:-.01em}
+.steps{display:grid;grid-template-columns:repeat(3,37.3rem);gap:4rem;margin-top:6.4rem}
+.step .rule{height:1px;background:var(--ink);transform-origin:left}
+.step .num{display:block;font-size:7.2rem;font-style:italic;color:var(--purple);line-height:1.3;margin-top:1.5rem;letter-spacing:-.02em}
+.step h3{font-size:2.2rem;font-weight:500;line-height:1.25;margin-top:1.4rem}
+.step p{font-size:1.6rem;line-height:1.45;color:var(--mute);margin-top:1.4rem;max-width:32rem}
+.how .btn{margin-top:6.4rem}
+@media (max-width:899px){
+ .how .wrap{padding:7.2rem 2rem}
+ .h2{font-size:4.4rem;line-height:1;letter-spacing:-.015em}
+ .steps{grid-template-columns:1fr;gap:2.8rem;margin-top:4rem}
+ .step{display:grid;grid-template-columns:6.4rem 1fr;column-gap:1.6rem;align-items:center;padding-bottom:0}
+ .step .rule{grid-column:1/-1;background:#D9CEC3;margin-bottom:1.6rem}
+ .step .num{font-size:5.2rem;margin:0;line-height:1;grid-row:2/4}
+ .step h3{font-size:1.9rem;margin:0}
+ .step p{font-size:1.5rem;margin-top:.4rem}
+ .how .btn{display:flex;width:100%;height:5.2rem;margin-top:4rem}
+}
+
+/* ABOUT */
+.about{background:var(--cream)}
+.about .wrap{padding:12rem;display:flex;gap:8rem;align-items:center}
+.about-img{flex:0 0 62rem;height:72rem;overflow:hidden;border-radius:4px;position:relative}
+.about-img img{width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+.about-img .credit{position:absolute;left:1.6rem;bottom:1.6rem;color:#fff}
+.about-txt{width:50rem;display:flex;flex-direction:column;gap:2.4rem}
+.eyebrow{font-size:1.2rem;font-weight:500;letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
+.story p{font-size:1.8rem;line-height:1.55;color:#4E4350}
+.story p+p{margin-top:.8rem}
+.story .ph{color:#A99DAB}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;padding-top:1.2rem}
+.cell{position:relative;padding-top:1.4rem}
+.cell::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;background:var(--line);transform-origin:left;transform:scaleX(var(--s,1))}
+.cell h4{font-size:1.7rem;font-weight:500;line-height:1.3}
+.cell p{font-size:1.4rem;line-height:1.45;color:var(--mute);margin-top:.4rem}
+.about .ul{align-self:flex-start;margin-top:1.2rem}
+@media (max-width:899px){
+ .about .wrap{display:block;padding:0 0 7.2rem}
+ .about-img{height:48.8rem;border-radius:0}
+ .about-img .credit{left:2rem;bottom:1.2rem}
+ .about-txt{width:auto;padding:4.8rem 2rem 0;gap:2rem}
+ .story p{font-size:1.6rem}
+ .grid4{gap:2rem 1.6rem;padding-top:.8rem}
+ .cell h4{font-size:1.5rem}.cell p{font-size:1.3rem}
+ .about .ul{margin-top:.8rem}
+}
+
+/* REVIEWS */
+.reviews{background:var(--sand)}
+.reviews .wrap{height:76rem;text-align:center;cursor:pointer}
+.rv-label{position:absolute;left:0;right:0;top:17.7rem}
+.rv-mark{position:absolute;left:0;right:0;top:20rem;font-size:15rem;font-style:italic;color:var(--purple);line-height:1.3}
+.rv-q{position:absolute;left:0;right:0;top:32.5rem;font-size:5.6rem;line-height:1.08;letter-spacing:-.01em}
+.rv-q .ln{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.rv-q .ln>span{display:inline-block}
+.rv-a{position:absolute;left:0;right:0;top:47.7rem;font-size:1.4rem;color:var(--mute);white-space:pre}
+.rv-q.slot{visibility:hidden}
+.segs{position:absolute;left:50%;top:65rem;transform:translateX(-50%);display:flex;gap:1rem}
+.segs button{width:6.4rem;height:2.2rem;position:relative}
+.segs button::before,.segs b{content:'';position:absolute;left:0;right:0;top:1rem;height:2px;background:var(--ink)}
+.segs button::before{opacity:.18}
+.segs b{transform-origin:left;transform:scaleX(0)}
+@media (max-width:899px){
+ .reviews .wrap{height:45.6rem;text-align:left}
+ .rv-label{left:2rem;top:7.2rem}
+ .rv-mark{left:1.6rem;top:9.6rem;font-size:11rem;line-height:1}
+ .rv-q{left:2rem;right:2rem;top:16.4rem;font-size:3.4rem;line-height:1.12;letter-spacing:-.005em}
+ .rv-a{left:2rem;top:auto;bottom:10rem}
+ .segs{left:2rem;right:2rem;transform:none;top:auto;bottom:6.1rem;gap:.8rem}
+ .segs button{flex:1;width:auto}
+}
+
+/* FAQ */
+.faq{background:var(--cream)}
+.faq .wrap{padding:12rem;display:flex;justify-content:space-between}
+.faq-l{width:38rem}
+.faq-l p{font-size:1.6rem;color:var(--mute);margin-top:2rem}
+.faq-l .btn{margin-top:2rem}
+.faq-r{width:70rem}
+.qa{border-bottom:1px solid var(--line)}
+.qa:first-child{margin-top:0}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;padding:1.6rem 0;font-size:1.9rem;line-height:1.2}
+.qa .pm{font-size:2.2rem;color:var(--mute);transition:transform .35s ease;line-height:1}
+.qa.open .pm{transform:rotate(45deg)}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.qa.open .ans{grid-template-rows:1fr}
+.qa .ans>div{overflow:hidden}
+.qa .ans p{font-size:1.6rem;line-height:1.55;color:var(--mute);padding:0 4rem 2.2rem 0;max-width:60rem}
+.faq-m{display:none}
+@media (max-width:899px){
+ .faq .wrap{display:flex;flex-direction:column;padding:7.2rem 2rem}
+ .faq-l,.faq-r{width:auto}
+ .faq-l p,.faq-l .btn{display:none}
+ .faq-r{margin-top:2.8rem}
+ .qa button{font-size:1.7rem;padding:2.2rem 0}
+ .qa .ans p{font-size:1.5rem;padding-right:2rem}
+ .faq-m{display:block;margin-top:4rem}
+ .faq-m p{font-size:1.6rem;color:var(--mute)}
+ .faq-m .btn{display:flex;width:100%;height:5.2rem;margin-top:1.6rem}
+}
+
+/* FOOTER */
+.foot{background:var(--plum);color:#F6EFE8}
+.foot .wrap{padding:7.2rem 12rem 7.2rem}
+.nl{display:flex;justify-content:space-between;align-items:flex-start}
+.nl h2{font-size:3.6rem;line-height:1.3}
+.nl p{font-size:1.5rem;color:#B9A9BF;margin-top:.6rem}
+.nl form{display:flex;gap:1rem;margin-top:3.6rem}
+.nl input{width:32rem;height:4.6rem;background:#2A1436;border:1px solid #4A3054;border-radius:2px;color:#F6EFE8;font:inherit;font-size:1.5rem;padding:0 1.9rem;outline:none}
+.nl input::placeholder{color:#B9A9BF}
+.nl input:focus{border-color:#B9A9BF}
+.cols{display:grid;grid-template-columns:repeat(3,41.3rem);border-top:1px solid #3A2440;margin-top:6.4rem;padding-top:4rem}
+.cols h5{font-size:1.3rem;font-weight:600}
+.cols ul{list-style:none;margin-top:1rem;font-size:1.3rem;line-height:1.7;color:#B9A9BF}
+.cols a:hover{color:#F6EFE8}
+.legal{font-size:1.2rem;color:#B9A9BF;margin-top:4rem}
+@media (max-width:899px){
+ .foot .wrap{padding:6.4rem 2rem 4rem}
+ .nl{display:block}.nl h2{font-size:3.4rem;line-height:1.05}.nl p{margin-top:1.6rem}
+ .nl form{flex-direction:column;gap:1.6rem;margin-top:1.6rem}
+ .nl input{width:100%;height:5.2rem;background:none}
+ .nl .btn{height:5.2rem}
+ .cols{grid-template-columns:1fr 1fr;margin-top:4.8rem;padding-top:3.2rem;gap:2.8rem 2.4rem}
+ .cols h5{font-size:1.3rem}.cols ul{font-size:1.4rem;line-height:1.9;margin-top:1.2rem}
+ .cols .help{grid-column:2;grid-row:1}.cols .follow{grid-column:2;grid-row:1;margin-top:13rem}
+ .legal{margin-top:4.8rem;line-height:1.5}
+}
+
+/* OVERLAYS */
+.scrim{position:fixed;inset:0;background:rgba(31,11,43,.45);z-index:80;opacity:0;pointer-events:none;transition:opacity .3s}
+.bag{position:fixed;left:50%;top:50%;width:46rem;z-index:90;background:var(--cream);padding:3.2rem;border-radius:4px;opacity:0;pointer-events:none;transform:translate(-50%,-46%);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.bag-open .scrim,.bag-open .bag{opacity:1;pointer-events:auto}
+.bag-open .bag{transform:translate(-50%,-50%)}
+.bag .hd{display:flex;justify-content:space-between;align-items:center}
+.bag h3{font-size:3rem;line-height:1.3}
+.bag .x{font-size:1.4rem;font-weight:500}
+.bag .item{display:flex;gap:1.6rem;margin-top:2rem}
+.bag .th{width:8.8rem;height:11rem;background:#EDE4DA;display:grid;place-items:end center;overflow:hidden}
+.bag .th img{height:100%;width:100%;object-fit:contain;object-position:center bottom}
+.bag .meta{padding-top:2.2rem}
+.bag .meta b{display:block;font-size:1.6rem;font-weight:400}
+.bag .meta small{display:block;font-size:1.3rem;color:var(--mute);margin-top:.6rem}
+.bag .meta span{display:block;font-size:1.6rem;margin-top:.6rem}
+.bag .btn{width:100%;margin-top:2rem}
+.bag .cont{display:block;width:100%;text-align:center;margin-top:2rem}
+.grab{display:none}
+.menu{position:fixed;inset:0;z-index:95;background:var(--cream);opacity:0;pointer-events:none;transition:opacity .3s;display:none}
+@media (max-width:899px){
+ .bag{left:0;right:0;top:auto;bottom:0;width:auto;border-radius:1.4rem 1.4rem 0 0;padding:1.2rem 2rem 3.4rem;transform:translateY(100%);opacity:1}
+ .bag-open .bag{transform:translateY(0)}
+ .grab{display:block;width:3.6rem;height:.4rem;border-radius:.2rem;background:#D9CEC3;margin:0 auto 2rem}
+ .bag h3{font-size:2.8rem}.bag .x{display:none}
+ .bag .th{width:6.4rem;height:8rem}.bag .meta{padding-top:1.4rem}.bag .meta small{display:none}
+ .bag .btn{height:5.2rem}
+ .bag .cont{text-align:left;text-decoration:underline;text-underline-offset:.3em}
+ .menu{display:block}
+ .menu-open .menu{opacity:1;pointer-events:auto}
+ .menu .top{height:5.6rem;display:flex;align-items:center;justify-content:space-between;padding:0 1.4rem 0 2rem}
+ .menu .close{width:4rem;height:4rem;position:relative}
+ .menu .close::before,.menu .close::after{content:'';position:absolute;left:1rem;top:1.95rem;width:2rem;height:1.5px;background:var(--ink);transform:rotate(45deg)}
+ .menu .close::after{transform:rotate(-45deg)}
+ .menu nav{padding:4rem 2rem 0}
+ .menu nav a{display:block;font-size:4rem;line-height:1;padding:1.4rem 0;border-bottom:1px solid var(--line)}
+ .menu .util{position:absolute;left:1.4rem;bottom:4rem;display:flex;gap:2.8rem;font-size:1.4rem;font-weight:500}
+ .menu .util span{display:flex;align-items:center;gap:.4rem}
+ .menu .util svg{width:2rem;height:2rem;margin:1rem}
+}
+
+/* Hidden initial states (only when JS + motion are on) */
+.anim .hero h1 .ln>span{transform:translateY(110%)}
+.anim .hero .sub,.anim .hero .btn{opacity:0}
+.anim .hero-img{opacity:0}
+.anim .step .rule{transform:scaleX(0)}
+.anim .step .num,.anim .step h3,.anim .step p{opacity:0}
+.anim .about-txt>*{opacity:0}
+.anim .cell{--s:0}
+</style>
+</head>
+<body>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim')</script>
+
+<header class="nav">
+ <div class="wrap">
+  <a href="#top" class="logo serif" data-go="top">Just Like Braids</a>
+  <nav class="nav-links">
+   <a href="#top" data-go="top">Home</a>
+   <a href="#lookbook" data-go="lookbook">Shop</a>
+   <a href="#about" data-go="about">About</a>
+   <a href="#contact" data-go="contact">Contact</a>
+  </nav>
+  <div class="icons">
+   <button class="ib search" aria-label="Search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 17 17"/></svg></button>
+   <button class="ib account" aria-label="Account"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="7" r="3.3"/><path d="M3.8 17c.9-3 3.3-4.6 6.2-4.6s5.3 1.6 6.2 4.6"/></svg></button>
+   <button class="ib bag-ib" aria-label="Bag" data-bag><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 6.5h11l-.8 10.5H5.3z"/><path d="M7.5 8V5.5a2.5 2.5 0 0 1 5 0V8"/></svg><span class="count" id="count">2</span></button>
+   <button class="ib menu-ib" aria-label="Menu" data-menu><i><span></span><span></span></i></button>
+  </div>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <div class="hero-img"><img src="img/hero.webp" alt="Woman wearing long box braids" width="1100" height="1740"><div class="arm-fade"></div></div>
+  <div class="hero-copy">
+   <h1 class="serif"><span class="ln"><span>Your braids,</span></span><span class="ln"><span>already done.</span></span></h1>
+   <p class="sub">Braided wigs on 100% human hair full lace. <br class="dsk">Glueless, so there's no adhesive and no salon.</p>
+   <a class="btn" href="#lookbook" data-go="lookbook">Shop the braids</a>
+  </div>
+  <p class="credit">Photo: Gustavo Spindula / Unsplash</p>
+ </div>
+</section>
+
+<section class="lb" id="lookbook">
+ <div class="lb-stage dsk" id="lbStage"></div>
+ <div class="lbm" id="lbm"></div>
+</section>
+
+<section class="how" id="how">
+ <div class="wrap">
+  <h2 class="h2 serif">From our hands<br>to your head.</h2>
+  <div class="steps">
+   <div class="step"><div class="rule"></div><span class="num serif">01</span><h3>Pick your style</h3><p>Four braided styles, each shown in full.</p></div>
+   <div class="step"><div class="rule"></div><span class="num serif">02</span><h3>Order online</h3><p>Checkout in minutes, delivered to your door.</p></div>
+   <div class="step"><div class="rule"></div><span class="num serif">03</span><h3>Put it on, no glue</h3><p>Glueless full lace. No adhesive, no salon.</p></div>
+  </div>
+  <a class="btn" href="#lookbook" data-go="lookbook">Shop the braids</a>
+ </div>
+</section>
+
+<section class="about" id="about">
+ <div class="wrap">
+  <div class="about-img"><img src="img/about.webp" alt="Close-up of braided hair" loading="lazy"><p class="credit">Photo: Mohamed B / Unsplash</p></div>
+  <div class="about-txt">
+   <p class="eyebrow">About Just Like Braids</p>
+   <h2 class="h2 serif">So real, they'll ask<br>who braided it.</h2>
+   <div class="story"><p>We make braided wigs on 100% human hair full lace, glueless.</p><p class="ph">[How Just Like Braids started, in her own words. Two or three lines about who she is and why she makes them.]</p></div>
+   <div class="grid4">
+    <div class="cell"><h4>100% human hair, full lace</h4><p>The base of every wig.</p></div>
+    <div class="cell"><h4>Pre-bleached knots</h4><p>No dark dots along the parting.</p></div>
+    <div class="cell"><h4>Realistic baby hairs</h4><p>Edges that look like yours.</p></div>
+    <div class="cell"><h4>Glueless</h4><p>On and off. No adhesive.</p></div>
+   </div>
+   <a class="ul" href="#about" data-go="about">Read our story</a>
+  </div>
+ </div>
+</section>
+
+<section class="reviews" id="reviews" aria-label="Customer reviews (sample content)">
+ <div class="wrap" id="rv">
+  <p class="eyebrow rv-label">In their words</p>
+  <p class="rv-mark serif">“</p>
+  <p class="rv-q serif" id="rvq"></p>
+  <p class="rv-a" id="rva"></p>
+  <div class="segs" id="segs"></div>
+ </div>
+</section>
+
+<section class="faq" id="contact">
+ <div class="wrap">
+  <div class="faq-l">
+   <h2 class="h2 serif"><span class="dsk">Good<br>questions.</span><span class="mob">Good questions.</span></h2>
+   <p>Still unsure? Send us a message.</p>
+   <a class="btn outline" href="#contact">Contact us</a>
+  </div>
+  <div class="faq-r" id="faq"></div>
+  <div class="faq-m"><p>Still unsure? Send us a message.</p><a class="btn outline" href="#contact">Contact us</a></div>
+ </div>
+</section>
+</main>
+
+<footer class="foot">
+ <div class="wrap">
+  <div class="nl">
+   <div><h2 class="serif">First to know when<br>new styles drop.</h2><p>New styles, restocks and offers.</p></div>
+   <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Thanks';"><input type="email" placeholder="Email address" aria-label="Email address"><button class="btn">Sign up</button></form>
+  </div>
+  <div class="cols">
+   <div><h5>Shop</h5><ul><li><a href="#lookbook" data-go="lookbook">Bohemian deep wave</a></li><li><a href="#lookbook" data-go="lookbook">Bone straight knotless</a></li><li><a href="#lookbook" data-go="lookbook">French curl knotless</a></li><li><a href="#lookbook" data-go="lookbook">Faux locs</a></li><li><a href="#lookbook" data-go="lookbook">Bundles</a></li></ul></div>
+   <div class="help"><h5>Help</h5><ul><li><a href="#about" data-go="about">About</a></li><li><a href="#contact" data-go="contact">Contact us</a></li><li><a href="#contact">Privacy policy</a></li></ul></div>
+   <div class="follow"><h5>Follow</h5><ul><li><a href="https://www.tiktok.com/@justlikebraids" target="_blank" rel="noopener">TikTok</a></li></ul></div>
+  </div>
+  <p class="legal">© Just Like Braids · Concept by Elijah Opeyemi · not an official Just Like Braids page</p>
+ </div>
+</footer>
+
+<div class="scrim" data-close></div>
+<div class="bag" role="dialog" aria-label="Bag">
+ <div class="grab"></div>
+ <div class="hd"><h3 class="serif">Added to your bag</h3><button class="x" data-close>Close</button></div>
+ <div class="item"><div class="th"><img id="bagImg" src="img/wig-bohemian.webp" alt=""></div><div class="meta"><b id="bagName">Bohemian deep wave</b><small id="bagFacts">100% human hair · full lace</small><span id="bagPrice">₦295,000</span></div></div>
+ <a class="btn" href="#">Checkout</a>
+ <button class="ul cont" data-close>Continue shopping</button>
+</div>
+<div class="menu" role="dialog" aria-label="Menu">
+ <div class="top"><span class="logo serif">Just Like Braids</span><button class="close" aria-label="Close menu" data-close></button></div>
+ <nav class="serif"><a href="#top" data-go="top">Home</a><a href="#lookbook" data-go="lookbook">Shop</a><a href="#about" data-go="about">About</a><a href="#contact" data-go="contact">Contact</a></nav>
+ <div class="util"><span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 17 17"/></svg>Search</span><span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="7" r="3.3"/><path d="M3.8 17c.9-3 3.3-4.6 6.2-4.6s5.3 1.6 6.2 4.6"/></svg>Account</span></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const STYLES=[
+ {key:'bohemian',name:'Bohemian deep wave',big:'Bohemian',bg:'#E8D2AC',tone:'#DEC395',mtone:'#C9AB79',ink:'#21151F',mute:'#6B5A48',facts:['100% human hair · full lace','Deep wave curls'],colour:'',price:'₦295,000',fs:9.2,ar:511/838},
+ {key:'bone-straight',name:'Bone straight knotless',big:'Bone straight',bg:'#3B2620',tone:'#48302A',mtone:'#5C4139',ink:'#F6EFE8',mute:'#CBB8AB',facts:['Human hair full lace · glueless','Pre-bleached knots · realistic baby hairs'],colour:'Colour: brown to blonde',price:'₦265,000',fs:7.7,ar:823/1029},
+ {key:'french-curl',name:'French curl knotless',big:'French curl',bg:'#EDD3A6',tone:'#E2C38F',mtone:'#CDAF7F',ink:'#21151F',mute:'#6B5A48',facts:['100% human hair · full lace','French curl braiding hair'],colour:'Colour: brown to blonde highlight',price:'₦265,000',fs:9.1,ar:518/856},
+ {key:'faux-locs',name:'Faux locs',big:'Faux locs',bg:'#1C1418',tone:'#2A1F25',mtone:'#3D3237',ink:'#F6EFE8',mute:'#BDAEB6',facts:['100% human hair · full lace','Glueless · kinky faux locs'],colour:'',price:'₦325,000',fs:9.2,ar:512/829}];
+const REVIEWS=[
+ {q:["I wore it out the same day and nobody","could tell it wasn't installed."],m:["I wore it out the same day","and nobody could tell","it wasn't installed."],s:'Bohemian deep wave'},
+ {q:["The hairline looks like mine.","That's all I wanted."],m:["The hairline looks","like mine. That's all","I wanted."],s:'Bone straight knotless'},
+ {q:["No glue, no headache.","On in the morning, off at night."],m:["No glue, no headache.","On in the morning,","off at night."],s:'French curl knotless'},
+ {q:["People keep asking","who did my locs."],m:["People keep asking","who did my locs."],s:'Faux locs'}];
+const FAQ=[['Is it real human hair?','Yes. Every wig is 100% human hair on a full lace base.'],['Do I need glue to wear it?','No. Every wig is glueless, so it goes on and comes off without adhesive.'],['What are pre-bleached knots?','The tiny knots where the hair meets the lace are lightened, so the parting looks like scalp, not dark dots.'],['Which colours are available?','Each style comes in the colour shown on its page, for example French curl in brown to blonde highlight.'],['How do I order?','Pick your style, add it to your bag and check out. Questions first? Send us a message.']];
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const isMob=()=>matchMedia('(max-width:899px)').matches;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- build lookbook (desktop layers + mobile cards) ---------- */
+const stage=$('#lbStage'),track=$('#lbm');
+STYLES.forEach((s,i)=>{
+ const facts=s.facts.join('<br>')+(s.colour?'<br>'+s.colour:'');
+ const nav=STYLES.map((t,j)=>`<button class="${i===j?'on':''}" data-jump="${j}">${t.big}</button>`).join('');
+ stage.insertAdjacentHTML('beforeend',`<div class="lb-layer" data-i="${i}" style="color:${s.ink}">
+  <div class="lb-bg" style="background:${s.bg}"></div>
+  <div class="lb-in">
+   <p class="lb-title serif">The ones everyone asks about.</p><a class="lb-shop ul" href="#lookbook">Shop all</a>
+   <div class="lb-box">
+    <p class="lb-big serif" style="color:${s.tone}">${s.big}</p>
+    <div class="lb-wig"><img src="img/wig-${s.key}.webp" alt="${s.name} wig on a mannequin" ${i?'loading="lazy"':''}></div>
+    <div class="lb-fade" style="background:linear-gradient(to bottom,${s.bg}00,${s.bg})"></div>
+    <p class="lb-count serif">0${i+1} / 04</p>
+    <div class="lb-info"><p class="lb-name serif">${s.name}</p><p class="lb-facts" style="color:${s.mute}">${facts}</p><p class="lb-price">${s.price}</p><button class="btn" data-add="${i}">Add to bag</button></div>
+   </div>
+   <div class="lb-nav" style="border-color:${s.ink}26">${nav}</div>
+  </div></div>`);
+ const dots=STYLES.map((_,j)=>`<i class="${i===j?'on':''}"></i>`).join('');
+ track.insertAdjacentHTML('beforeend',`<article class="card" style="background:${s.bg};color:${s.ink}">
+  <p class="t serif">The ones everyone<br>asks about.</p><a class="sa ul" href="#lookbook">Shop all</a>
+  <p class="big serif" style="font-size:${s.fs}rem;color:${s.mtone}">${s.big}</p>
+  <div class="wig" style="width:${(38*s.ar).toFixed(2)}rem;margin-left:-${(19*s.ar).toFixed(2)}rem"><img src="img/wig-${s.key}.webp" alt="${s.name} wig on a mannequin" loading="lazy" style="width:100%;height:100%"></div>
+  <div class="fd" style="background:linear-gradient(to bottom,${s.bg}00,${s.bg})"></div>
+  <div class="info"><p class="cn serif">0${i+1} / 04</p><p class="nm serif">${s.name}</p><p class="fx" style="color:${s.mute}">${facts}</p><p class="pr">${s.price}</p><button class="btn" data-add="${i}">Add to bag</button></div>
+  <div class="dots">${dots}</div><span class="hint" style="color:${s.mute}">Swipe</span></article>`);
+});
+/* FAQ */
+$('#faq').innerHTML=FAQ.map(([q,a])=>`<div class="qa"><button aria-expanded="false"><span>${q}</span><span class="pm">+</span></button><div class="ans"><div><p>${a}</p></div></div></div>`).join('');
+$$('.qa button').forEach(b=>b.addEventListener('click',()=>{const q=b.parentElement;const o=q.classList.toggle('open');b.setAttribute('aria-expanded',o)}));
+
+/* ---------- overlays ---------- */
+const root=document.documentElement;let bagCount=2;
+function openBag(i){const s=STYLES[i];$('#bagName').textContent=s.name;$('#bagPrice').textContent=s.price;$('#bagFacts').textContent=s.facts[0];$('#bagImg').src=`img/wig-${s.key}.webp`;bagCount++;$('#count').textContent=bagCount;root.classList.add('bag-open');lenis&&lenis.stop()}
+function closeAll(){root.classList.remove('bag-open','menu-open');lenis&&lenis.start()}
+document.addEventListener('click',e=>{
+ const add=e.target.closest('[data-add]');if(add){openBag(+add.dataset.add);return}
+ if(e.target.closest('[data-bag]')){root.classList.add('bag-open');lenis&&lenis.stop();return}
+ if(e.target.closest('[data-menu]')){root.classList.add('menu-open');return}
+ if(e.target.closest('[data-close]')){closeAll();return}
+ const go=e.target.closest('[data-go]');if(go){e.preventDefault();closeAll();const id=go.dataset.go;goTo(id==='top'?0:document.getElementById(id));return}
+ const j=e.target.closest('[data-jump]');if(j){jumpTo(+j.dataset.jump)}
+});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+
+/* ---------- scrolling ---------- */
+gsap.registerPlugin(ScrollTrigger);
+let lenis=null;
+if(!reduce&&!isMob()&&matchMedia('(pointer:fine)').matches){
+ lenis=new Lenis({duration:1.1,smoothWheel:true});
+ lenis.on('scroll',ScrollTrigger.update);
+ gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+}
+function navH(){return $('.nav').offsetHeight}
+function goTo(target){const y=typeof target==='number'?target:target.getBoundingClientRect().top+scrollY-navH();if(lenis)lenis.scrollTo(y,{duration:1.2});else scrollTo({top:y,behavior:reduce?'auto':'smooth'})}
+let lbST=null;
+function jumpTo(i){if(!lbST)return;const y=lbST.start+(lbST.end-lbST.start)*i/3;if(lenis)lenis.scrollTo(y,{duration:1.2});else scrollTo({top:y,behavior:'smooth'})}
+
+/* ---------- reviews ---------- */
+const rvq=$('#rvq'),rva=$('#rva'),segs=$('#segs');let rvI=0,rvT=0,rvVisible=false,rvLast=0;const RV_MS=3500;
+segs.innerHTML=REVIEWS.map((_,i)=>`<button aria-label="Review ${i+1}" data-rv="${i}"><b></b></button>`).join('');
+const fills=$$('#segs b');
+function setReview(i,animate=true){
+ rvI=i;rvT=0;const r=REVIEWS[i];const lines=isMob()?r.m:r.q;
+ rvq.innerHTML=lines.map(l=>`<span class="ln"><span>${l}</span></span>`).join('');
+ rva.textContent='Customer name  ·  '+r.s;
+ fills.forEach((f,j)=>f.style.transform=`scaleX(${j<i?1:0})`);
+ if(animate&&!reduce){gsap.fromTo($$('.ln>span',rvq),{yPercent:105},{yPercent:0,duration:.8,ease:'power3.out',stagger:.09});gsap.fromTo(rva,{opacity:0},{opacity:1,duration:.6,delay:.35})}
+}
+setReview(0,false);
+$('#rv').addEventListener('click',e=>{const b=e.target.closest('[data-rv]');setReview(b?+b.dataset.rv:(rvI+1)%4)});
+new IntersectionObserver(es=>{rvVisible=es[0].isIntersecting;if(rvVisible&&!rvStarted){rvStarted=true;setReview(0)}},{threshold:.35}).observe($('#reviews'));
+let rvStarted=false;
+gsap.ticker.add((t,dt)=>{if(!rvVisible||reduce||document.hidden)return;rvT+=dt;fills[rvI].style.transform=`scaleX(${Math.min(rvT/RV_MS,1)})`;if(rvT>=RV_MS)setReview((rvI+1)%4)});
+
+/* ---------- mobile lookbook: dots + parallax ---------- */
+const cards=$$('.card');let lbmTick=false;
+track.addEventListener('scroll',()=>{if(lbmTick)return;lbmTick=true;requestAnimationFrame(()=>{lbmTick=false;const w=track.clientWidth;const p=track.scrollLeft/w;
+ cards.forEach((c,i)=>{const d=i-p;const wig=c.querySelector('.wig');wig.style.transform=`translateX(${d*-18}%)`;const big=c.querySelector('.big');big.style.transform=`translateX(${d*30}%)`})})},{passive:true});
+
+/* ---------- motion ---------- */
+const mm=gsap.matchMedia();
+mm.add({desk:'(min-width:900px)',mob:'(max-width:899px)',motion:'(prefers-reduced-motion: no-preference)'},ctx=>{
+ const {desk,motion}=ctx.conditions;
+ const layers=$$('.lb-layer');
+ if(desk){
+  layers.forEach((l,i)=>{gsap.set(l,{autoAlpha:i?0:1})});
+  const tl=gsap.timeline({defaults:{ease:'none'}});
+  for(let i=0;i<3;i++){
+   const a=layers[i],b=layers[i+1],at=i;
+   const out=[$('.lb-info',a),$('.lb-count',a)],inn=[$('.lb-info',b),$('.lb-count',b)];
+   tl.set(b,{autoAlpha:1},at)
+     .fromTo([$('.lb-bg',b),$('.lb-fade',b)],{opacity:0},{opacity:1,duration:.5},at+.25)
+     .fromTo($$('.lb-title,.lb-shop,.lb-nav',b),{opacity:0},{opacity:1,duration:.3},at+.35)
+     .to($$('.lb-title,.lb-shop,.lb-nav',a),{opacity:0,duration:.3},at+.35)
+     .to(out,{opacity:0,y:-30,duration:.3,stagger:.04},at+.05)
+     .to($('.lb-wig',a),{opacity:0,y:-40,duration:.4},at+.1)
+     .to($('.lb-big',a),{opacity:0,y:-24,duration:.35},at+.1)
+     .fromTo($('.lb-big',b),{opacity:0,y:30},{opacity:1,y:0,duration:.4},at+.45)
+     .fromTo($('.lb-wig',b),{opacity:0,y:60},{opacity:1,y:0,duration:.5},at+.4)
+     .fromTo(inn,{opacity:0,y:30},{opacity:1,y:0,duration:.35,stagger:.05},at+.6)
+     .set(a,{autoAlpha:0},at+1);
+  }
+  lbST=ScrollTrigger.create({trigger:'#lookbook',start:'top top',end:()=>'+='+innerHeight*3,pin:true,scrub:motion?.8:true,animation:tl,anticipatePin:1});
+ }
+ if(!motion)return ()=>{lbST&&lbST.kill();lbST=null};
+ /* hero intro */
+ const h=gsap.timeline({delay:.15});
+ h.to('.hero h1 .ln>span',{y:0,yPercent:0,duration:1.1,ease:'power4.out',stagger:.12})
+  .to('.hero .sub',{opacity:1,duration:.8,ease:'power2.out'},'-=.6')
+  .to('.hero .btn',{opacity:1,duration:.8,ease:'power2.out'},'-=.6')
+  .fromTo('.hero-img',{opacity:0,y:50},{opacity:1,y:0,duration:1.4,ease:'power3.out',clearProps:'transform'},.3);
+ gsap.to('.hero-img img',{yPercent:8,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+ gsap.to('.hero-copy',{y:()=>innerHeight*-.06,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+ /* how it works */
+ $$('.step').forEach((s,i)=>{
+  const t=gsap.timeline({scrollTrigger:{trigger:'.steps',start:'top 78%',once:true},delay:i*.18});
+  t.to(s.querySelector('.rule'),{scaleX:1,duration:.9,ease:'power3.inOut'})
+   .fromTo(s.querySelector('.num'),{opacity:0,y:40},{opacity:1,y:0,duration:.8,ease:'power3.out'},'-=.45')
+   .fromTo([s.querySelector('h3'),s.querySelector('p')],{opacity:0,y:16},{opacity:1,y:0,duration:.7,ease:'power2.out',stagger:.08},'-=.55');
+ });
+ /* about */
+ gsap.fromTo('.about-img img',{scale:1.14},{scale:1,ease:'none',scrollTrigger:{trigger:'.about-img',start:'top bottom',end:'bottom top',scrub:true}});
+ gsap.fromTo('.about-txt>*',{opacity:0,y:24},{opacity:1,y:0,duration:.8,ease:'power2.out',stagger:.09,scrollTrigger:{trigger:'.about-txt',start:'top 80%',once:true}});
+ gsap.to('.cell',{'--s':1,duration:.9,ease:'power3.inOut',stagger:.1,scrollTrigger:{trigger:'.grid4',start:'top 85%',once:true}});
+ return ()=>{lbST=null};
+});
+if(reduce){$$('.lb-layer').forEach((l,i)=>l.style.visibility=i?'hidden':'visible')}
+
+/* settle on the nearest style when the scroll comes to rest inside the pinned lookbook */
+let snapTimer=0,snapping=false;
+function snapCheck(){if(!lbST||snapping||document.documentElement.classList.contains('bag-open'))return;const y=lenis?lenis.scroll:scrollY;const {start,end}=lbST;if(y<=start+2||y>=end-2)return;
+ const step=(end-start)/3;const tgt=start+Math.round((y-start)/step)*step;if(Math.abs(tgt-y)<3)return;snapping=true;
+ if(lenis)lenis.scrollTo(tgt,{duration:.7,easing:t=>1-Math.pow(1-t,3),onComplete:()=>{snapping=false}});else{scrollTo({top:tgt,behavior:'smooth'});setTimeout(()=>snapping=false,700)}}
+function onAnyScroll(){clearTimeout(snapTimer);if(!snapping)snapTimer=setTimeout(snapCheck,170)}
+if(lenis)lenis.on('scroll',onAnyScroll);else addEventListener('scroll',onAnyScroll,{passive:true});
+addEventListener('load',()=>ScrollTrigger.refresh());
+window.__jlb={lenis:()=>lenis,lb:()=>lbST};
+</script>
+</body>
+</html>
